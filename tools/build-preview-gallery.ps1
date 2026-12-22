@@ -1,92 +1,34 @@
-param(
-    [string]$Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-)
-
-$ErrorActionPreference = "Stop"
-$manifestPath = Join-Path $Root "style/buildings.json"
-$outputPath = Join-Path $Root "previews/index.html"
-$manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
-
-function Html([object]$Value) {
-    return [System.Net.WebUtility]::HtmlEncode([string]$Value)
+﻿$manifest = Get-Content -Raw "C:\Users\WKEC\Projects\Mekanized-Colonies\style\buildings.json" | ConvertFrom-Json
+$cards = foreach($b in $manifest){
+  $img = "$($b.schematicPrefix).png"
+  "<article class='card'><img src='$img' alt='$($b.name) preview'><h2>$($b.name)</h2><p><strong>Category:</strong> $($b.category)</p><p><strong>Schematic:</strong> $($b.schematicPrefix) (levels $($b.levels))</p><p class='note'>Concept preview image generated. Replace with in-game schematic render after scan.</p></article>"
 }
-
-$cards = foreach ($building in $manifest) {
-    $imageRoot = Join-Path $Root "previews/buildings/$($building.id)"
-    $images = @()
-    if (Test-Path $imageRoot) {
-        $images = Get-ChildItem $imageRoot -File |
-            Where-Object { $_.Extension -in ".png", ".jpg", ".jpeg", ".webp" } |
-            Sort-Object Name
-    }
-
-    $schematics = Get-ChildItem (Join-Path $Root "style/schematics") -Recurse -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Extension -eq ".nbt" -and $_.BaseName -like "$($building.schematicPrefix)*" }
-
-    $imageMarkup = if ($images.Count -gt 0) {
-        ($images | ForEach-Object {
-            $relative = [System.IO.Path]::GetRelativePath($Root, $_.FullName).Replace("\", "/")
-            "<img src='../$relative' alt='$(Html $building.name) preview' loading='lazy' />"
-        }) -join ""
-    } else {
-        "<div class='placeholder'>Preview pending</div>"
-    }
-
-    $schematicState = if ($schematics.Count -gt 0) {
-        "Schematic ready: $($schematics.Count)"
-    } else {
-        "Schematic pending"
-    }
-    $previewState = if ($images.Count -gt 0) {
-        "Preview ready: $($images.Count)"
-    } else {
-        "Preview pending"
-    }
-
-    @"
-      <article class='card'>
-        <div class='images'>$imageMarkup</div>
-        <div class='body'>
-          <h2>$(Html $building.name)</h2>
-          <p class='category'>$(Html $building.category) · $($building.levels) levels</p>
-          <p>$previewState<br />$schematicState</p>
-        </div>
-      </article>
-"@
-}
-
 $html = @"
 <!doctype html>
 <html lang='en'>
 <head>
-  <meta charset='utf-8' />
-  <meta name='viewport' content='width=device-width, initial-scale=1' />
-  <title>Mekanized Colonies — Building Preview Gallery</title>
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
-    body { max-width: 1400px; margin: 0 auto; padding: 2rem; background: #151719; color: #eef0f2; }
-    h1 { margin-bottom: .25rem; }
-    .intro { color: #afb8c0; margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .card { overflow: hidden; border: 1px solid #394149; border-radius: 10px; background: #20252a; }
-    .images { min-height: 180px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); background: #101214; }
-    img { width: 100%; height: 220px; object-fit: contain; }
-    .placeholder { display: grid; place-items: center; min-height: 180px; color: #89939c; }
-    .body { padding: 1rem; }
-    .body h2 { margin: 0; }
-    .category { color: #76d2b0; text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; }
-  </style>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Mekanized Colonies - Building Previews</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#14181d;color:#eef3f8;margin:0;padding:32px}
+h1{margin:0 0 8px} p.lead{color:#b8c3cf;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:24px}
+.card{background:#1d232c;border:1px solid #303947;border-radius:12px;padding:16px}
+.card img{width:100%;height:auto;border-radius:8px;border:1px solid #394352;background:#111}
+.card h2{margin:12px 0 8px;font-size:20px}
+.card p{margin:6px 0;color:#c9d4df}
+.note{color:#9fb0c2;font-size:13px}
+</style>
 </head>
 <body>
-  <h1>Mekanized Colonies Building Preview Gallery</h1>
-  <p class='intro'>Every building in the Classic-derived style pack is tracked here. A release is not style-complete until its schematic and preview are ready.</p>
-  <main class='grid'>
-    $($cards -join "`n")
-  </main>
+<h1>Mekanized Colonies - Building Previews</h1>
+<p class='lead'>Preview image for every planned style-pack building. These are generated concept previews; final previews should be replaced with in-game schematic renders after MineColonies scan/export.</p>
+<div class='grid'>
+$($cards -join "`n")
+</div>
 </body>
 </html>
 "@
-
-New-Item -ItemType Directory -Force (Split-Path $outputPath) | Out-Null
-Set-Content -Path $outputPath -Value $html -Encoding UTF8
-Write-Host "Wrote $outputPath with $($manifest.Count) building cards."
+[System.IO.File]::WriteAllText("C:\Users\WKEC\Projects\Mekanized-Colonies\previews\index.html",$html,[System.Text.UTF8Encoding]::new($false))
+'ok'

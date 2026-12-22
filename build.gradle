@@ -104,6 +104,24 @@ dependencies {
     // For all intends and purposes: You can treat this dependency as if it is a normal library you would use.
     implementation "net.neoforged:neoforge:${neo_version}"
 
+    // MineColonies + its runtime deps (local jars used for compile against the tested snapshot).
+    compileOnly files(
+        "run/server/mods/minecolonies-1.1.1453-1.21.1-snapshot.jar",
+        "run/server/mods/structurize-1.0.840-1.21.1.jar",
+        "run/server/mods/domum-ornamentum-1.0.237-snapshot-main.jar",
+        "run/server/mods/blockui-1.0.212-1.21.1-snapshot.jar",
+        "run/server/mods/multipiston-1.2.58-1.21.1.jar"
+    )
+    localRuntime files(
+        "run/server/mods/minecolonies-1.1.1453-1.21.1-snapshot.jar",
+        "run/server/mods/structurize-1.0.840-1.21.1.jar",
+        "run/server/mods/domum-ornamentum-1.0.237-snapshot-main.jar",
+        "run/server/mods/blockui-1.0.212-1.21.1-snapshot.jar",
+        "run/server/mods/multipiston-1.2.58-1.21.1.jar",
+        "run/server/mods/Mekanism-1.21.1-10.7.20.86.jar",
+        "run/server/mods/colonyautopilot-1.4.jar"
+    )
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

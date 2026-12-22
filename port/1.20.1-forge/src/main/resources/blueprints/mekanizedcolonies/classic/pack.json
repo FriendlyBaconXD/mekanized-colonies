@@ -1,0 +1,16 @@
+﻿{
+  "icon": "classic.png",
+  "name": "Mekanized Classic",
+  "authors": [
+    "FriendlyBaconXD"
+  ],
+  "desc": "A Classic-inspired Mekanized Colonies style pack. Build a powered colony where citizens run real Mekanism machines, progressing from basic infrastructure to high-energy industry.",
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "mekanism",
+    "mekanizedcolonies"
+  ],
+  "version": "1",
+  "pack-format": "1"
+}

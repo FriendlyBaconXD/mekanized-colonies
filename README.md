@@ -10,14 +10,16 @@ The project is in early development. The current foundation provides:
 
 - NeoForge 1.21.1 build tooling.
 - Hard runtime metadata dependencies on Mekanism, MineColonies, and Structurize.
+- A real Colony Power Station with a persistent NeoForge energy capability that
+  pulls from and supplies real Mekanism machines, generators, cubes, and cables.
 - A research-oriented tier catalog for Basic, Advanced, Elite, Ultimate, and
   detected Mekanism addon tiers.
 - Conservative discovery of unknown Mekanism addon namespaces. Unknown tiers
   remain locked until a server owner maps them.
 - A building-preview gallery workflow for the complete style pack.
 
-The next vertical slice is the Classic-style Colony Power Station, followed by
-citizen tools and ore processing.
+The next vertical slice is citizen-operated machine work, followed by ore
+processing.
 
 ## Supported platform lines
 
@@ -61,6 +63,10 @@ Server owners can add mappings in:
 ```text
 config/mekanizedcolonies-common.toml
 ```
+
+The project home is [GitHub](https://github.com/FriendlyBaconXD/mekanized-colonies)
+and the published project page is
+[Modrinth](https://modrinth.com/mod/mekanized-colonies).
 
 ## Style previews
 

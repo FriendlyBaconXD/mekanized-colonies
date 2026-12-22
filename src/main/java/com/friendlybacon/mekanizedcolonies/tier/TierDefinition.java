@@ -9,6 +9,7 @@ package com.friendlybacon.mekanizedcolonies.tier;
  * @param source         registry namespace or provider that supplied it
  * @param external       whether the tier came from an addon rather than base Mekanism
  * @param mapped         whether the addon tier was confidently identified
+ * @param locked         whether colony integration must wait for an explicit research unlock
  */
 public record TierDefinition(
         String id,
@@ -16,6 +17,7 @@ public record TierDefinition(
         String researchKey,
         String source,
         boolean external,
-        boolean mapped
+        boolean mapped,
+        boolean locked
 ) {
 }

@@ -32,13 +32,14 @@ public final class TierCatalog {
 
         for (ExternalDetection detection : external.values()) {
             TierDiscoverer.Marker marker = detection.marker();
+            String override = overrideFor(detection.namespace());
             String id = marker == null
-                    ? "unmapped_" + detection.namespace()
+                    ? "mapped_" + detection.namespace()
                     : marker.id() + "_" + detection.namespace();
             int rank = marker == null ? highestRank() + 1 : marker.rank();
-            String research = marker == null
-                    ? "external_addon_tiers"
-                    : marker.researchKey();
+            String research = override != null
+                    ? override
+                    : marker == null ? "external_addon_tiers" : marker.researchKey();
             definitions.putIfAbsent(
                     id,
                     new TierDefinition(
@@ -47,7 +48,10 @@ public final class TierCatalog {
                             research,
                             detection.namespace(),
                             true,
-                            marker != null
+                            marker != null || override != null,
+                            marker == null
+                                    && override == null
+                                    && MekanizedColoniesConfig.LOCK_UNKNOWN_ADDON_TIERS.get()
                     )
             );
         }
@@ -81,7 +85,19 @@ public final class TierCatalog {
     }
 
     private void addBase(String id, int rank, String researchKey) {
-        definitions.put(id, new TierDefinition(id, rank, researchKey, "mekanism", false, true));
+        definitions.put(id, new TierDefinition(id, rank, researchKey, "mekanism", false, true, false));
+    }
+
+    private String overrideFor(String namespace) {
+        for (String rawOverride : MekanizedColoniesConfig.TIER_OVERRIDES.get()) {
+            String[] parts = rawOverride.split("=", 2);
+            if (parts.length == 2
+                    && parts[0].trim().equalsIgnoreCase(namespace)
+                    && !parts[1].trim().isEmpty()) {
+                return parts[1].trim().toLowerCase(Locale.ROOT);
+            }
+        }
+        return null;
     }
 
     private void inspectRegistry(Iterable<ResourceLocation> ids, Map<String, ExternalDetection> external) {

@@ -1,0 +1,8 @@
+{
+    "replace":  false,
+    "values":  [
+                   "mekanizedcolonies:power_station",
+                   "mekanizedcolonies:blockhutpowerstation",
+                   "mekanizedcolonies:blockhutmetallurgyworks"
+               ]
+}
