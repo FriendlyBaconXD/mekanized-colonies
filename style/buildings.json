@@ -1,0 +1,90 @@
+[
+  {
+    "id": "town_hall",
+    "name": "Town Hall",
+    "category": "civic",
+    "levels": 5,
+    "schematicPrefix": "townhall",
+    "previewRequired": true
+  },
+  {
+    "id": "builder_hut",
+    "name": "Builder's Hut",
+    "category": "workforce",
+    "levels": 5,
+    "schematicPrefix": "builder",
+    "previewRequired": true
+  },
+  {
+    "id": "residence",
+    "name": "Classic Residence",
+    "category": "residential",
+    "levels": 5,
+    "schematicPrefix": "residence",
+    "previewRequired": true
+  },
+  {
+    "id": "warehouse",
+    "name": "Industrial Warehouse",
+    "category": "logistics",
+    "levels": 5,
+    "schematicPrefix": "warehouse",
+    "previewRequired": true
+  },
+  {
+    "id": "university",
+    "name": "University",
+    "category": "research",
+    "levels": 5,
+    "schematicPrefix": "university",
+    "previewRequired": true
+  },
+  {
+    "id": "power_station",
+    "name": "Colony Power Station",
+    "category": "power",
+    "levels": 5,
+    "schematicPrefix": "power_station",
+    "previewRequired": true
+  },
+  {
+    "id": "engineering_workshop",
+    "name": "Engineering Workshop",
+    "category": "workforce",
+    "levels": 5,
+    "schematicPrefix": "engineering_workshop",
+    "previewRequired": true
+  },
+  {
+    "id": "metallurgy_works",
+    "name": "Metallurgy Works",
+    "category": "processing",
+    "levels": 5,
+    "schematicPrefix": "metallurgy_works",
+    "previewRequired": true
+  },
+  {
+    "id": "utility_substation",
+    "name": "Utility Substation",
+    "category": "infrastructure",
+    "levels": 5,
+    "schematicPrefix": "utility_substation",
+    "previewRequired": true
+  },
+  {
+    "id": "guard_tower",
+    "name": "Guard Tower",
+    "category": "defense",
+    "levels": 5,
+    "schematicPrefix": "guardtower",
+    "previewRequired": true
+  },
+  {
+    "id": "mine",
+    "name": "Industrial Mine",
+    "category": "resource",
+    "levels": 5,
+    "schematicPrefix": "miner",
+    "previewRequired": true
+  }
+]

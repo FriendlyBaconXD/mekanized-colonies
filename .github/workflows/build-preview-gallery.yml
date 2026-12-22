@@ -1,0 +1,19 @@
+name: Building preview gallery
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate gallery
+        shell: pwsh
+        run: ./tools/build-preview-gallery.ps1
+      - name: Upload gallery
+        uses: actions/upload-artifact@v4
+        with:
+          name: mekanized-colonies-building-previews
+          path: previews/index.html
