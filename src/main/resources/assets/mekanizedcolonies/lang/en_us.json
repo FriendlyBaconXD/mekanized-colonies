@@ -28,5 +28,15 @@
     "com.mekanizedcolonies.building.metallurgy_works":  "Metallurgy Works",
     "com.mekanizedcolonies.building.metallurgy_works.desc":  "A citizen-operated ore processing facility powered by Mekanism machines.",
     "com.mekanizedcolonies.job.metallurgist":  "Metallurgist",
-    "com.mekanizedcolonies.job.metallurgist.desc":  "Processes ores and metals using Mekanism machinery."
+    "com.mekanizedcolonies.job.metallurgist.desc":  "Processes ores and metals using Mekanism machinery.",
+    "block.mekanizedcolonies.blockhutengineeringworkshop":  "Hut Block: Engineering Workshop",
+    "com.mekanizedcolonies.job.engineer":  "Engineer",
+    "com.mekanizedcolonies.job.lineman.desc":  "Tends the substation and checks nearby energy storage and machines.",
+    "com.mekanizedcolonies.building.utility_substation.desc":  "Distributes colony power and monitors nearby energy machines.",
+    "com.mekanizedcolonies.job.engineer.desc":  "Maintains and operates Mekanism-powered workshop equipment.",
+    "com.mekanizedcolonies.building.engineering_workshop":  "Engineering Workshop",
+    "com.mekanizedcolonies.building.utility_substation":  "Utility Substation",
+    "com.mekanizedcolonies.building.engineering_workshop.desc":  "Citizen-operated workshop for Mekanism machine assembly and maintenance.",
+    "com.mekanizedcolonies.job.lineman":  "Lineman",
+    "block.mekanizedcolonies.blockhututilitysubstation":  "Hut Block: Utility Substation"
 }

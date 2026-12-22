@@ -3,6 +3,8 @@
     "values":  [
                    "mekanizedcolonies:power_station",
                    "mekanizedcolonies:blockhutpowerstation",
-                   "mekanizedcolonies:blockhutmetallurgyworks"
+                   "mekanizedcolonies:blockhutmetallurgyworks",
+                   "mekanizedcolonies:blockhutengineeringworkshop",
+                   "mekanizedcolonies:blockhututilitysubstation"
                ]
 }
